@@ -24,7 +24,7 @@ linux_arm64 = ["sudo apt-get update", "sudo apt-get install -y unzip"]
 
 [tools.git]
 description = "Distributed version control"
-tags = ["dev"]
+tags = []
 check = "git"
 
 [tools.git.install]
@@ -44,7 +44,7 @@ windows_x64 = "~/.gitconfig"
 [tools.delta]
 description = "Git Delta"
 deps = ["git"]
-tags = ["dev"]
+tags = []
 check = "delta"
 
 [tools.delta.install]
@@ -90,7 +90,7 @@ windows_x64 = ["choco install mingw make cmake llvm -y"]
 
 [tools.fish]
 description = "Fish shell"
-tags = ["dev"]
+tags = []
 check = "fish"
 
 [tools.fish.install]
@@ -107,7 +107,7 @@ linux_arm64 = "~/.config/fish/config.fish"
 
 [tools.pwsh]
 description = "PowerShell"
-tags = ["dev"]
+tags = []
 check = "pwsh"
 
 [tools.pwsh.install]
@@ -123,7 +123,7 @@ windows_x64 = "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
 [tools.neovim]
 description = "Neovim editor"
 deps = ["tree-sitter-cli", "ripgrep", "fd", "fzf"]
-tags = ["dev"]
+tags = []
 check = "nvim"
 
 [tools.neovim.install]
@@ -158,7 +158,7 @@ windows_x64 = "~/AppData/Local/nvim"
 [tools.tree-sitter-cli]
 description = "Tree-sitter command line interface"
 deps = ["unzip", "choco"]
-tags = ["all"]
+tags = []
 check = "tree-sitter"
 
 [tools.tree-sitter-cli.install]
@@ -189,7 +189,7 @@ windows_x64 = [
 [tools.lazygit]
 description = "Terminal UI for Git"
 deps = ["git"]
-tags = ["all"]
+tags = []
 check = "lazygit"
 
 [tools.lazygit.install]
@@ -213,7 +213,7 @@ windows_x64 = ["choco install lazygit -y"]
 
 [tools.ripgrep]
 description = "Fast text search"
-tags = ["dev"]
+tags = []
 check = "rg"
 
 [tools.ripgrep.install]
@@ -223,7 +223,7 @@ windows_x64 = ["choco install ripgrep -y"]
 
 [tools.fd]
 description = "Fast file finder"
-tags = ["dev"]
+tags = []
 check = {linux_x64 = "fdfind", linux_arm64 = "fdfind", windows_x64 = "fd"}
 
 [tools.fd.install]
@@ -233,7 +233,7 @@ windows_x64 = ["choco install fd -y"]
 
 [tools.fzf]
 description = "Fuzzy finder"
-tags = ["dev"]
+tags = []
 check = "fzf"
 
 [tools.fzf.install]
@@ -243,7 +243,7 @@ windows_x64 = ["choco install fzf -y"]
 
 [tools.starship]
 description = "Cross-shell prompt"
-tags = ["dev"]
+tags = []
 check = "starship"
 
 [tools.starship.install]
@@ -262,7 +262,7 @@ windows_x64 = "~/.config/starship.toml"
 
 [tools.wezterm]
 description = "Terminal emulator"
-tags = ["dev"]
+tags = []
 check = "wezterm"
 
 [tools.wezterm.install]
@@ -310,7 +310,7 @@ windows_x64 = "~/AppData/Roaming/alacritty/alacritty.toml"
 
 [tools.tmux]
 description = "Terminal multiplexer"
-tags = ["dev"]
+tags = []
 check = "tmux"
 
 [tools.tmux.install]
@@ -328,7 +328,7 @@ linux_arm64 = "~/.tmux.conf"
 [tools.zellij]
 description = "Cross-platform terminal multiplexer"
 deps = ["choco"]
-tags = ["dev"]
+tags = []
 check = "zellij"
 
 [tools.zellij.install]
@@ -364,7 +364,7 @@ windows_x64 = "~/AppData/Roaming/zellij/config/config.kdl"
 [tools.zoxide]
 description = "Smarter directory navigation"
 deps = ["apt", "choco"]
-tags = ["dev"]
+tags = []
 check = "zoxide"
 
 [tools.zoxide.install]
@@ -444,7 +444,7 @@ windows_x64 = ["choco install vscode -y"]
 
 [tools.jetbrains-mono]
 description = "JetBrains Mono Nerd Font"
-tags = ["dev"]
+tags = []
 
 [tools.jetbrains-mono.install]
 linux_x64 = [
