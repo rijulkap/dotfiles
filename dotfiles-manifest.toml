@@ -108,7 +108,7 @@ linux_arm64 = "~/.config/fish/config.fish"
 [tools.pwsh]
 description = "PowerShell"
 tags = []
-check = "pwsh"
+check = {windows_x64 = "pwsh"}
 
 [tools.pwsh.install]
 windows_x64 = ["choco install powershell-core -y"]
@@ -311,7 +311,7 @@ windows_x64 = "~/AppData/Roaming/alacritty/alacritty.toml"
 [tools.tmux]
 description = "Terminal multiplexer"
 tags = []
-check = "tmux"
+check = {linux_x64 = "tmux", linux_arm64 = "tmux"}
 
 [tools.tmux.install]
 linux_x64 = ["sudo apt-get update", "sudo apt-get install -y tmux"]
