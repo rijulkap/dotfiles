@@ -78,6 +78,16 @@ windows_x64 = [
   'Remove-Item "$env:TEMP/rustup-init.exe" -Force',
 ]
 
+[tools.uv]
+description = "Python manager"
+tags = []
+check = "uv"
+
+[tools.uv.install]
+linux_x64 = ["curl -LsSf https://astral.sh/uv/install.sh | sh"]
+linux_arm64 = ["curl -LsSf https://astral.sh/uv/install.sh | sh"]
+windows_x64 = ['powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"']
+
 [tools.cpp]
 description = "C and C++ build tools"
 tags = []
