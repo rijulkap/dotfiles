@@ -406,13 +406,33 @@ vim.api.nvim_create_autocmd("LspProgress", {
 -- If Confition == false, the lsp is manually enabled
 ---@type (string|MasonLsp)[]
 vim.g.lsps = {
-    "basedpyright",
     "clangd",
-    "jsonls",
     "lua_ls",
     "ruff",
     "rust_analyzer",
     "tinymist",
+    {
+        name = "basedpyright",
+        MasonInstallCondition = function()
+            local is_windows = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
+            local python_cmd = is_windows and "python" or "python3"
+
+            local python = vim.fn.executable(python_cmd) == 1
+
+            return {
+                install = python,
+            }
+        end,
+    },
+    {
+        name = "jsonls",
+        MasonInstallCondition = function()
+            local npm = vim.fn.executable("npm") == 1
+            return {
+                install = npm,
+            }
+        end,
+    },
     {
         name = "roslyn_ls",
         MasonInstallCondition = function()
@@ -422,5 +442,13 @@ vim.g.lsps = {
             }
         end,
     },
-    "ts_ls",
+    {
+        name = "ts_ls",
+        MasonInstallCondition = function()
+            local npm = vim.fn.executable("npm") == 1
+            return {
+                install = npm,
+            }
+        end,
+    },
 }
