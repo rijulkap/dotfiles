@@ -48,7 +48,7 @@ end
 require("plugins.oil")
 
 --misc
-require("plugins.flash")
+-- require("plugins.flash")
 require("plugins.grugfar")
 
 --AI
