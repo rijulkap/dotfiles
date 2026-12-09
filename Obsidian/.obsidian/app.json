@@ -1,0 +1,8 @@
+{
+  "vimMode": false,
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "Templater/",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}
