@@ -18,6 +18,7 @@ else
     require("marks") --currently using snacks
     -- Handrolled jump
     require("jump")
+    require("multicursor")
     require("config.plugins")
     require("winbar")
     require("statusline")
