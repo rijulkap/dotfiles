@@ -16,8 +16,8 @@ else
         require("lsp")
     end
     require("marks") --currently using snacks
-    -- Handrolled jump. Currently disabled to keep using flash
-    vim.keymap.set({ 'n', 'x', 'o' }, 'S', require('jump').start, {})
+    -- Handrolled jump
+    require("jump")
     require("config.plugins")
     require("winbar")
     require("statusline")

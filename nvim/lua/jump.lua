@@ -249,4 +249,6 @@ end
 
 M.setup()
 
+vim.keymap.set({ 'n', 'x', 'o' }, 'f', M.start, {})
+
 return M
