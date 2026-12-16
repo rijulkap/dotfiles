@@ -62,6 +62,13 @@ end
 
 -- Override nvim-lspconfig's native Roslyn config after its defaults load.
 local config = {
+    -- No --autoLoadProjects: on_init opens the target. With several solutions in the
+    -- root, autoload falls back to loading/restoring every .csproj recursively.
+    cmd = {
+        vim.fn.executable("Microsoft.CodeAnalysis.LanguageServer") == 1 and "Microsoft.CodeAnalysis.LanguageServer"
+            or "roslyn-language-server",
+        "--stdio",
+    },
     on_init = on_init,
     settings = {
         ["csharp|background_analysis"] = {
