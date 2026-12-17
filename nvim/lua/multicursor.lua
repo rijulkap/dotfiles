@@ -109,7 +109,7 @@ end, { desc = 'Multicursor: add cursor at every match of selection' })
 
 local esc_timer = assert(vim.uv.new_timer())
 utils.dyn_exit:add(function()
-  if vim.fn.mode() == "n" then
+  if vim.fn.mode() == "n" and utils.multicursor_active() then
     if esc_timer:is_active() then
       esc_timer:stop()
       vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
