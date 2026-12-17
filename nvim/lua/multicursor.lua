@@ -1,3 +1,4 @@
+local utils = require("utils")
 -- KEYS (defaults)
 --   Normal  s    Ctrl+D on a word: place a cursor at the start of the word under the
 --                cursor and jump to its next whole-word match. Press again to add more.
@@ -105,3 +106,15 @@ vim.keymap.set('x', keys.all_selection, function()
     vim.bo.follow = true
     vim.api.nvim_feedkeys('gv', 'n', false) -- as if typed: selects the match at every cursor
 end, { desc = 'Multicursor: add cursor at every match of selection' })
+
+local esc_timer = assert(vim.uv.new_timer())
+utils.dyn_exit:add(function()
+  if vim.fn.mode() == "n" then
+    if esc_timer:is_active() then
+      esc_timer:stop()
+      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+    else
+      esc_timer:start(200, 0, function() end)
+    end
+  end
+end)
