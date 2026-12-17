@@ -27,4 +27,21 @@ utils.dyn_lsp_methods = DynDispatch.new()
 -- Dyn esc handler
 utils.dyn_exit = DynDispatch.new()
 
+local multicursor_ns =
+    vim.api.nvim_create_namespace("nvim.multicursor")
+
+function utils.multicursor_active()
+    local buf = vim.api.nvim_get_current_buf()
+
+    local cursors = vim.api.nvim_buf_get_extmarks(
+        buf,
+        multicursor_ns,
+        0,
+        -1,
+        { limit = 1 }
+    )
+
+    return #cursors > 0
+end
+
 return utils
