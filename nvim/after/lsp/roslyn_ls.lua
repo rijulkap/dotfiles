@@ -23,7 +23,7 @@ end
 local function open_solution(client, solution)
     selected_solutions[client.config.root_dir] = solution
     vim.notify("Initializing: " .. vim.fs.basename(solution), vim.log.levels.INFO, { title = "roslyn" })
-    client:notify("solution/open", { solution = vim.uri_from_fname(solution) })
+    client:notify("solution/open", { solution = vim.uri.from_fname(solution) })
 end
 
 local function on_init(client)
@@ -33,7 +33,7 @@ local function on_init(client)
     if #solutions == 0 then
         if #projects > 0 then
             client:notify("project/open", {
-                projects = vim.tbl_map(vim.uri_from_fname, projects),
+                projects = vim.tbl_map(vim.uri.from_fname, projects),
             })
         end
         return
