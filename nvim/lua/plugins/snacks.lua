@@ -52,7 +52,10 @@ setup_snacks = function()
                 },
                 -- Used by the `header` section
                 header = table.concat({
-                    [[NEO-VIM]],
+                    [[                             ]],
+                    [[  █▄ █ █▀▀ █▀█ █ █ █ █▀▄▀█   ]],
+                    [[  █ ▀█ ██▄ █▄█ ▀▄▀ █ █ ▀ █   ]],
+                    [[                             ]],
                     [[                                                ]],
                     [[                                          _.oo. ]],
                     [[                  _.u[[/;:,.         .odMMMMMM' ]],
@@ -73,8 +76,28 @@ setup_snacks = function()
                 }, "\n"),
             },
             sections = {
-                { section = "header" },
-                { section = "keys", gap = 1, padding = 1 },
+                function(self)
+                    local size = self:size()
+
+                    if size.width < 65 or size.height < 35 then
+                        return {
+                            {
+                                header = table.concat({
+                                    [[                              ]],
+                                    [[  █▄ █ █▀▀ █▀█ █ █ █ █▀▄▀█    ]],
+                                    [[  █ ▀█ ██▄ █▄█ ▀▄▀ █ █ ▀ █    ]],
+                                    [[                              ]],
+                                }, "\n"),
+                            },
+                            { section = "keys", gap = 1, padding = 1 },
+                        }
+                    end
+
+                    return {
+                        { section = "header" },
+                        { section = "keys", gap = 1, padding = 1 },
+                    }
+                end,
             },
         },
         bigfile = { enabled = true },
