@@ -85,6 +85,7 @@ config.keys = {
             timeout_milliseconds = 3000,
         }),
     },
+    { key = "p", mods = "LEADER", action = act.PaneSelect },
     { key = "x", mods = "LEADER", action = act.CloseCurrentTab({ confirm = true }) },
 }
 
@@ -121,6 +122,22 @@ local SOLID_LEFT_ARROW = wezterm.nerdfonts.ple_lower_right_triangle
 local SOLID_RIGHT_ARROW = wezterm.nerdfonts.ple_upper_left_triangle
 local SLASH = wezterm.nerdfonts.fae_slash
 
+local function get_process_name(pane)
+    if pane.user_vars.NVIM == "1" then
+        return "nvim"
+    end
+
+    local process = pane.foreground_process_name or ""
+    process = process:gsub("(.*[/\\])(.*)", "%2")
+    process = process:gsub("%.exe$", "")
+
+    if process == "" then
+        return "Terminal"
+    end
+
+    return process
+end
+
 -- Disable dynamic tab naming by not setting foreground process as tab name
 wezterm.on("format-tab-title", function(tab)
     local background
@@ -150,7 +167,7 @@ wezterm.on("format-tab-title", function(tab)
         { Background = { Color = background } },
         { Foreground = { Color = foreground } },
         {
-            Text = string.format(" Tab %d ", tab.tab_index + 1),
+            Text = string.format(" %d: %s ", tab.tab_index + 1, get_process_name(tab.active_pane)),
         },
         { Background = { Color = edge_foreground } },
         { Foreground = { Color = slash_color } },
@@ -162,7 +179,7 @@ wezterm.on("format-tab-title", function(tab)
 end)
 
 wezterm.on("format-window-title", function(tab)
-    return string.format("Tab %d", tab.tab_index + 1)
+    return get_process_name(tab.active_pane)
 end)
 
 -- local basename = function(s)
