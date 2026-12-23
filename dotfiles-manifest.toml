@@ -28,18 +28,18 @@ tags = []
 check = "git"
 
 [tools.git.install]
-linux_x64 = ["sudo apt-get update", "sudo apt-get install -y git"]
-linux_arm64 = ["sudo apt-get update", "sudo apt-get install -y git"]
-windows_x64 = ["choco install git -y"]
+linux_x64 = ["sudo apt-get update", "sudo apt-get install -y git", "touch ~/.gitconfig"]
+linux_arm64 = ["sudo apt-get update", "sudo apt-get install -y git", "touch ~/.gitconfig"]
+windows_x64 = ["choco install git -y", "if (!(Test-Path ~/.gitconfig)) { New-Item -ItemType File ~/.gitconfig }"]
 
 [tools.git.configs]
 description = "Git configuration"
 source = "git/.gitconfig"
 
 [tools.git.configs.targets]
-linux_x64 = "~/.gitconfig"
-linux_arm64 = "~/.gitconfig"
-windows_x64 = "~/.gitconfig"
+linux_x64 = "~/.config/git/config"
+linux_arm64 = "~/.config/git/config"
+windows_x64 = "~/.config/git/config"
 
 [tools.delta]
 description = "Git Delta"
