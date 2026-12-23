@@ -31,6 +31,7 @@ config.underline_thickness = 2
 config.window_padding = { left = 0, right = 0, top = 0, bottom = 0 }
 config.window_background_opacity = 0.95
 -- config.window_decorations = "RESIZE"
+config.enable_wayland = false
 -- config.window_close_confirmation = "AlwaysPrompt"
 config.scrollback_lines = 30000
 config.default_workspace = "main"
