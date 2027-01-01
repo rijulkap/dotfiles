@@ -7,10 +7,21 @@ local truthy = {
     ["on"] = true,
 }
 
-local profile = (vim.env.NVIM_PROFILE or ""):lower()
-local lite = profile == "lite" or truthy[(vim.env.NVIM_LITE or ""):lower()] == true
+-- Default to lite mode over SSH and full mode locally.
+-- NVIM_LITE, when set, explicitly overrides this default.
 
-M.name = lite and "lite" or "full"
+local is_ssh = vim.env.SSH_TTY ~= nil
+    or vim.env.SSH_CONNECTION ~= nil
+
+local lite = is_ssh
+
+if vim.env.NVIM_LITE ~= nil then
+    lite = truthy[vim.env.NVIM_LITE:lower()] == true
+end
+
+M.name = lite and "lite" or "full" -- Only use for statusline
+
+vim.g.is_lite = lite
 
 function M.is_lite()
     return lite

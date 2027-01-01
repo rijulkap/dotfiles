@@ -164,12 +164,7 @@ local function recompute_lsp_names(bufnr)
     table.sort(names)
 
     lsp_names_cache[bufnr] = #names > 0
-            and string.format(
-                "%%#%s#%s  %s",
-                M.get_or_create_hl("Special"),
-                icons.misc.Cogs,
-                table.concat(names, ", ")
-            )
+            and string.format("%%#%s#%s  %s", M.get_or_create_hl("Special"), icons.misc.Cogs, table.concat(names, ", "))
         or ""
 end
 
@@ -221,10 +216,15 @@ vim.api.nvim_create_autocmd({ "BufEnter", "BufFilePost", "FileType" }, {
 --- LSP clients attached to the current buffer.
 ---@return string
 function M.lsp_names_component()
+    if vim.g.is_lite then
+        return string.format("%%#%s#%s  LITE-MODE", M.get_or_create_hl("Special"), icons.misc.Cogs)
+    end
+
     local bufnr = vim.api.nvim_get_current_buf()
     if lsp_names_cache[bufnr] == nil then
         recompute_lsp_names(bufnr)
     end
+
     return lsp_names_cache[bufnr]
 end
 
