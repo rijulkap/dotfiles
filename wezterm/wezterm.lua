@@ -128,8 +128,12 @@ local function get_process_name(pane)
     end
 
     local process = pane.foreground_process_name or ""
-    process = process:gsub("(.*[/\\])(.*)", "%2")
-    process = process:gsub("%.exe$", "")
+
+    -- Extract executable name (Windows and Linux)
+    process = process:match("[^/\\]+$") or process
+
+    -- Remove Windows executable extension
+    process = process:gsub("%.[eE][xX][eE]$", "")
 
     if process == "" then
         return "Terminal"
@@ -139,7 +143,7 @@ local function get_process_name(pane)
 end
 
 -- Disable dynamic tab naming by not setting foreground process as tab name
-wezterm.on("format-tab-title", function(tab)
+wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
     local background
     local foreground
     if tab.is_active then
@@ -160,15 +164,24 @@ wezterm.on("format-tab-title", function(tab)
         slash_color = "#909090"
     end
 
+    local title = string.format(" %d: %s ", tab.tab_index + 1, get_process_name(tab.active_pane))
+
+    local available_width = max_width
+        - wezterm.column_width(SOLID_LEFT_ARROW)
+        - wezterm.column_width(SOLID_RIGHT_ARROW)
+        - wezterm.column_width(SLASH)
+
+    if wezterm.column_width(title) > available_width then
+        title = wezterm.truncate_right(title, math.max(0, available_width - 3)) .. "..."
+    end
+
     return {
         { Background = { Color = scheme.tab_bar.background } },
         { Foreground = { Color = edge_foreground } },
         { Text = SOLID_LEFT_ARROW },
         { Background = { Color = background } },
         { Foreground = { Color = foreground } },
-        {
-            Text = string.format(" %d: %s ", tab.tab_index + 1, get_process_name(tab.active_pane)),
-        },
+        { Text = title },
         { Background = { Color = edge_foreground } },
         { Foreground = { Color = slash_color } },
         { Text = SLASH },
