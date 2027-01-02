@@ -33,7 +33,7 @@
     line-numbers = true
 
 [alias]
-    whoami = "!git var GIT_AUTHOR_IDENT && git var GIT_COMMITTER_IDENT"
+    whoami = "!git config --show-origin --show-scope --get-regexp '^user\\.'; echo; git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT"
 
 [merge]
     conflictStyle = zdiff3
