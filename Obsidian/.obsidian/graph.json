@@ -2,7 +2,7 @@
   "collapse-filter": false,
   "search": "",
   "showTags": true,
-  "showAttachments": false,
+  "showAttachments": true,
   "hideUnresolved": false,
   "showOrphans": true,
   "collapse-color-groups": false,
@@ -18,7 +18,7 @@
       "query": "task-todo:/./",
       "color": {
         "a": 1,
-        "rgb": 14725458
+        "rgb": 16753152
       }
     }
   ],
